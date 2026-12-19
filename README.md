@@ -11,6 +11,7 @@ pandas, and save a bar chart.
 2. Prints the total sales for each month.
 3. Prints the top 5 products by total sales.
 4. Saves a bar chart of monthly sales to `sales_by_month.png`.
+5. Saves a bar chart of the top 5 products by total sales to `top_products.png`.
 
 The data uses a fixed random seed, so you get the same numbers every run.
 
@@ -30,8 +31,8 @@ You need Python 3 installed.
    python sales_analysis.py
    ```
 
-You will see the tables printed in the terminal, and a new file called
-`sales_by_month.png` will appear in the project folder.
+You will see the tables printed in the terminal, and two new files will appear
+in the project folder: `sales_by_month.png` and `top_products.png`.
 
 ## Make it your own
 

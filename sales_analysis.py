@@ -1,4 +1,4 @@
-"""Generate a fake sales dataset, analyze it with pandas, and save a bar chart.
+"""Generate a fake sales dataset, analyze it with pandas, and save two bar charts.
 
 Run with:  python sales_analysis.py
 """
@@ -13,6 +13,7 @@ import pandas as pd
 NUM_ROWS = 200
 SEED = 42  # same seed -> same "random" data every run
 CHART_FILE = "sales_by_month.png"
+TOP_PRODUCTS_FILE = "top_products.png"
 
 PRODUCTS = ["Laptop", "Phone", "Headphones", "Monitor", "Keyboard",
             "Mouse", "Webcam", "Tablet"]
@@ -66,6 +67,24 @@ def save_chart(monthly, path=CHART_FILE):
     plt.close(fig)
 
 
+def save_top_products_chart(top, path=TOP_PRODUCTS_FILE):
+    """Save a horizontal bar chart of the top products as a PNG."""
+    top = top.sort_values()  # smallest first, so the biggest ends up on top
+    fig, ax = plt.subplots(figsize=(9, 4.5), dpi=150)
+    ax.barh(top.index, top.values, color="#257de0", height=0.6)
+    ax.set_title("Top 5 products by total sales", loc="left", fontsize=14)
+    ax.set_xlabel("Sales ($)")
+    ax.xaxis.set_major_formatter(lambda x, _: f"{x:,.0f}")
+    ax.grid(axis="x", alpha=0.25)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.tick_params(bottom=False, left=False)
+    fig.tight_layout()
+    fig.savefig(path)
+    plt.close(fig)
+
+
 def main():
     df = make_dataset()
     print(f"Created {len(df)} rows. First 5:\n{df.head()}\n")
@@ -74,11 +93,14 @@ def main():
     print("Total sales by month:")
     print(monthly.to_string(), "\n")
 
+    top = top_products(df)
     print("Top 5 products by total sales:")
-    print(top_products(df).to_string(), "\n")
+    print(top.to_string(), "\n")
 
     save_chart(monthly)
     print(f"Saved chart to {CHART_FILE}")
+    save_top_products_chart(top)
+    print(f"Saved chart to {TOP_PRODUCTS_FILE}")
 
 
 if __name__ == "__main__":
